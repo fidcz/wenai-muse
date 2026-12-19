@@ -148,7 +148,7 @@
   },
   "25:18": {
     "inputs": {
-      "value": "asanagi style, height difference, size difference"
+      "value": "asanagi style"
     },
     "class_type": "PrimitiveString",
     "_meta": {
@@ -232,7 +232,7 @@
         "29",
         0
       ],
-      "delimiter": ", "
+      "delimiter": ""
     },
     "class_type": "StringConcatenate",
     "_meta": {

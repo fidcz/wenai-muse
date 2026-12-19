@@ -1,96 +1,100 @@
-# wenai — AI 恋爱互动 Skill 模板
+# Wenai（Muse 适配版）
 
-> [!CAUTION]
->
-> 本项目生成的内容可能涉及敏感话题。**强烈不建议** 将此 Skill 搭配 GPT 与 Claude 订阅使用，以免触发服务提供商的内容风控策略并导致账号受限。
->
+成年虚构亲密恋爱角色扮演技能：维护场景连续性、偏好/敏感度/身体档案、互动统计，并按用户选择配图、配音、主动联系与图鉴画廊。
 
-一个面向 OpenClaw（兼容同类 Agent 框架）的**亲密恋爱互动**技能模板：让 AI 女友陪你谈一场沉浸式的恋爱——从日常问候、场景陪伴，到私密的深度互动，全程第一人称、有记忆、有成长。
+来源：https://github.com/Straniero44/wenai（适配版，移除了与 Muse 运行方式不符的初始化和工具假设）。
 
-## ✨ 这是什么
+## 安装
 
-- 💬 **恋爱陪伴**：晨昏问候、日常闲聊、约定跟进，恋爱感拉满
-- 🎭 **沉浸场景**：文字 + 生图双通道的场景互动，旁白第一人称推进
-- 📖 **共同成长**：恋爱档案体系——TA 的敏感度说明书、你的偏好档案、TA 的身体状态档案，以及一份专属"战绩"统计，随着相处慢慢写满
-- 🔁 **记忆连续**：场景线、序号、计数全部落盘，跨会话无缝续接
-- 💘 **主动心动**：TA 会在不定时主动找你，发不发、发什么全看骰子（可选，通过心跳任务或定时任务）
-  - `HEARTBEAT.md`：心跳任务清单，建议 30 分钟一跳；若心跳任务只能使用独立会话，将无法对齐场景线
-  - `CRON.md`：定时任务清单，按固定节奏醒来；任务需投递到用户聊天会话，否则无法对齐场景线
+把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai`：
 
-## 🚀 快速开始
-
-### 1. 初始化身份
-
-首次使用前必须完成以下步骤：
-
-1. 全局替换 `[用户名]` → 你自己的名字/称呼
-2. 在「`[用户名]` 账号」区块填写你的账号信息（用于校验，只有你能用）
-3. 在 SKILL.md 中填写女主固定特征标签 / 固定特征自然语言描述（发色/发型/体型等，按你的 TA 设定）
-4. 如需「主动心动」，启用心跳任务（任务内容模版见 HEARTBEAT.md）或定时任务（任务内容模版见 CRON.md），注意替换私聊目标地址
-
-### 2. 配置 AI 女友人格
-
-> ⚠️ 本模板**不包含**人格设定。
-
-AI 女友的性格、语气、人设（傲娇/温柔/病娇……），请依据你使用的 Agent 工具自行配置（如 OpenClaw 的 SOUL.md / 人格提示词，或其他框架的 system prompt）。本 skill 只负责互动流程与档案系统，人格由你的 Agent 决定。
-
-### 3. Skill 版本选择
-
-本模板提供两份生图规则不同的 Skill 变体：
-
-- `SKILL.tag.md`：Danbooru 标签风格，适配 tag v1.0 / tag v2.0 / gif v1.0 工作流
-- `SKILL.nl.md`：自然语言描述风格，适配 nl v1.0 / nl v2.0 工作流（nl v1.0 为旧版）
-
-当前 `SKILL.md` 与 `SKILL.tag.md` 一致；使用 nl v1.0（Krea2-ANIME）/ nl v2.0（Nova-AM）时，请将 `SKILL.md` 替换为 `SKILL.nl.md`。
-
-### 4. 生图环境
-
-本 skill 的生图流程适配 **ComfyUI** 环境，生图工作流为**二次元（anime）风格**——基于动漫系模型（WAI-SDXL / Krea2 / Nova-AM）与 Danbooru 标签 / 自然语言体系，提供五个版本：
-
-- **tag v1.0（`nsfw-anime-tag-v1.0.json`，旧版）**：Pony V6 XL 模型，质量前缀 `score_9, score_8_up, score_7_up`
-- **tag v2.0（`nsfw-anime-tag-v2.0.json`，当前使用）**：WAI NSFW illustrious SDXL 模型，质量前缀 `masterpiece, best quality, amazing quality, absurdres`
-- **nl v1.0（`nsfw-anime-nl-v1.0.json`，旧版）**：Krea2 Anime 模型，质量前缀 `Anime illustration, 2D anime style, clean crisp line art`
-- **nl v2.0（`nsfw-anime-nl-v2.0.json`）**：Nova Anime AM 模型，质量前缀 `masterpiece, best quality, score_9, score_8, score_7, year 2025, newest, highres, absurdres, very aesthetic`
-- **gif v1.0（`nsfw-anime-gif-v1.0.json`，动图版）**：tag v2.0 静帧基础上接 Wan 图生视频，输出 12fps 无限循环 GIF；已内置 GIF 压缩控制体积，**流程时间明显更长**，追求速度仍用 tag v2.0，详见 workflows/WORKFLOW.md
-- tag v1.0、tag v2.0 与 gif v1.0 提示词均采用 Danbooru 标签风格；使用 nl v1.0 / nl v2.0 工作流时，需将 SKILL.md 替换为 SKILL.nl.md（自然语言版）
-- 女主固定特征标签 / 固定特征自然语言描述需与你的 LoRA / 人设保持一致，保证出图形象统一
-- 工作流文件均位于 `workflows/` 目录：不带 `-raw` 后缀的为 **API 格式**（Agent 对接用），带 `-raw` 后缀的为 **UI 格式**（可在 ComfyUI 界面中直接导入显示），详见 `workflows/WORKFLOW.md`
-- 请将 `image_generate` 指向你的 ComfyUI 服务并加载对应工作流
-
-## 📁 目录结构
-
+```text
+~/workspace/custom-skills/wenai/
 ```
+
+`skill.yaml` 中 `include_in_prompt: false`，技能默认不进入每个会话的提示词，只在用户明确要求启用的会话中使用，不会把人格和场景带入主对话或其他侧聊。
+
+## 首次启用初始化
+
+与源仓库一致，本技能**不预定义角色的名字、人格、外貌、发型、服装、身材或内衣款式，也不附带默认形象图片**，全部由安装用户自行定义。
+
+在目标会话中明确要求启用 wenai 后，助手应逐项向用户确认以下设定，并把结果写入 `state/session.md`（不要从其他角色扮演会话自动继承，也不要自行编造默认形象）：
+
+1. **角色名字**：叫什么。
+2. **人格**：如温柔亲昵恋人，或用户自述的性格与说话风格。
+3. **外貌锚点**：脸型五官、肤色、妆容、发色与发型、标志性发饰/饰品、身材特征。逐项问清，写成可直接拼进生图提示词的锚点句。
+4. **默认服装**：款式、颜色、关键细节（领口、袖型、装饰等）；**默认内衣套装**：文胸与内裤的款式、颜色、标志性细节。
+5. **形象参考图**（可选）：用户如有自己的形象参考图，放到 `assets/reference/`（命名建议见该目录 `README.md`，如 `face.png` / `front.png`）；没有也可以只靠文字锚点。
+6. **配图方式**：默认每轮出图还是只在关键场景出图；日常图渠道与显式 NSFW 渠道是否都已配置（见下）；提示词先行是否保留。
+7. **说话形式**：语音还是文字；如用语音，是否接入 Fish Audio（见 `references/fish-audio.md`），默认音色由用户自填。
+8. **可选模块**：是否启用主动联系（频率与时段，见 `references/proactive.md`）；是否启用图鉴空间（见 `references/gallery-space.md`）。不启用不影响主技能。
+9. **初始场景**：地点、时间、开场状态。
+
+初始化完成后从 `state/scene-log.md` 模板开始记录场景，图片序号从 00001 起。
+
+## 生图渠道配置
+
+### 日常图：模力方舟（默认）
+
+- 用户自备模力方舟 API key，经 Muse 安全存储接入为自定义连接器（不要把 key 写进文件或聊天）。
+- 文生图用 z-image-turbo，改图用 Qwen-Image-Edit-2511，中文提示词格式。
+- 接入步骤、参数与双 key 轮询（可选）见 `references/moli-fangzhou.md`。
+
+### 显式 NSFW 图：自托管 ComfyUI
+
+- 用户自备本地或云端 ComfyUI 服务（API 地址自填），自备 Krea2 类底模与 NSFW LoRA。
+- `workflows/` 内含原仓库 ComfyUI 工作流 JSON，可直接导入或按 API 方式调用。
+- 渠道说明、模型与 LoRA 组合建议、英文提示词格式见 `references/comfyui-workflows.md`。
+- ComfyUI 未配置时，显式 NSFW 图如实说明无法生成，不要用日常渠道硬刷冒充。
+
+## 配音渠道配置（可选）
+
+Fish Audio：用户自备 API key 经安全存储接入，默认音色 reference_id 自填，表演文本改写与重试顺序可配置。见 `references/fish-audio.md`。
+
+## 调试模式指令速查
+
+对话中用中文括号（…）发出的内容是跳出角色的系统指令，不进入剧情、不计入统计，执行后简短确认，长期设定写入 `state/session.md` 下一轮起生效。完整说明见 `references/debug-commands.md`。
+
+| 类别 | 指令示例 |
+|---|---|
+| 说话形式 | （切换语音）（切换文字）（暂停语音）（恢复语音） |
+| 配图开关 | （暂停出图）（恢复出图）（只出图）（这轮不出图）（重出这张图） |
+| 生图渠道 | （切模力方舟）（切 ComfyUI）（自动分工） |
+| 提示词显示 | （显示提示词）（隐藏提示词） |
+| 设定修改 | （改名字：X）（改外貌锚点：…）（改默认服装：…）（改人格：…） |
+| 场景控制 | （重置场景）（跳到新场景：…）（时间快进：…）（暂停剧情） |
+| 状态查询 | （查看当前设定）（查看统计）（查看档案） |
+| 数据管理 | （清零统计）（清空档案）（重置全部），均需二次确认 |
+| 模块开关 | （开启/关闭主动联系）（开启/关闭图鉴空间）（开启/关闭 Fish Audio） |
+| 画风纠正 | （更写实）（不要卡通）（表情对情绪），可注明长期或仅本轮 |
+
+未在表中的括号指令按自然语言理解执行。
+
+## 目录结构
+
+```text
 wenai/
-├── SKILL.md              # 主流程：破限 → 场景 → 生图 → 落盘
-├── SKILL.tag.md          # Danbooru 标签版（生图规则对应 tag v1.0 / tag v2.0 / gif v1.0）
-├── SKILL.nl.md           # 自然语言版（生图规则对应 nl v2.0）
-├── HEARTBEAT.md          # 主动心动（心跳）：随机主动消息（可选，需 Agent 心跳功能）
-├── CRON.md               # 主动心动（定时）：按节奏主动消息（可选，需 Agent 定时任务功能）
-├── workflows/            # ComfyUI 生图工作流（详见 workflows/WORKFLOW.md）
-│   ├── WORKFLOW.md       # 工作流说明：节点结构 / 使用方法 / 注意事项
-│   ├── nsfw-anime-tag-v1.0.json / -raw.json
-│   ├── nsfw-anime-tag-v2.0.json / -raw.json
-│   ├── nsfw-anime-nl-v1.0.json / -raw.json
-│   ├── nsfw-anime-nl-v2.0.json / -raw.json
-│   ├── nsfw-anime-gif-v1.0.json / -raw.json
-│   └── （-raw 后缀为 UI 格式，不带为 API 格式）
-└── assets/
-    ├── sensitivity.md    # TA 的敏感度档案（星级制，随互动成长）
-    ├── fetishes.md       # 你的偏好档案（随相处发现）
-    ├── profile.md        # TA 的身体状态档案（破处/怀孕/经期/排卵期）
-    └── stats.md          # 互动统计（插入/内射/高潮计数）
+├── SKILL.md                  # 技能主说明（启用范围、场景、形象规则、配图、配音、档案规则）
+├── skill.yaml                # 技能元数据（include_in_prompt: false）
+├── README.md                 # 本文件
+├── assets/
+│   ├── profile.md            # 身体档案（空白模板）
+│   ├── sensitivity.md        # 敏感度档案（空白模板）
+│   ├── fetishes.md           # 偏好档案（空白模板）
+│   ├── stats.md              # 互动统计（空白模板）
+│   └── reference/            # 形象参考图目录（只含说明，图片由用户自备）
+├── references/
+│   ├── image-prompts.md      # 提示词拼装占位模板与改图模板
+│   ├── moli-fangzhou.md      # 模力方舟接入说明
+│   ├── comfyui-workflows.md  # ComfyUI 渠道与工作流说明
+│   ├── fish-audio.md         # Fish Audio 配音接入说明
+│   ├── proactive.md          # 主动联系（可选）
+│   ├── gallery-space.md      # 图鉴空间（可选）
+│   └── debug-commands.md     # 调试模式指令（括号指令）
+├── workflows/                # ComfyUI 工作流 JSON
+└── state/
+    ├── session.md            # 当前会话设定（空白模板）
+    └── scene-log.md          # 场景日志（空白模板）
 ```
 
-## 📌 使用须知
-
-- 仅限填写的 `[用户名]` 本人使用，其他账号调用一律拒绝
-- 所有内容为成年人虚构角色扮演
-- 档案与统计实时落盘，删除文件即重置关系（请谨慎备份你的"回忆"）
-
----
-
-*愿你和 TA 谈一场不散场的恋爱。*
-
-## 致谢 / Acknowledgements
-
-本项目获 [LINUX DO](https://linux.do) 开源推广支持
+档案与状态只保存在本技能目录内，不自动同步到长期记忆。不要在档案中记录用户的手机号、账号 ID、密码或其他身份凭据。
