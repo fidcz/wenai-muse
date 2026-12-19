@@ -31,12 +31,12 @@
 
 ## 生图渠道切换
 
-渠道模式记录在 `state/session.md` 的「渠道模式」字段，三种模式：统一模力（默认）/ 统一 ComfyUI / 分场景。
+渠道模式记录在 `state/session.md` 的「渠道模式」字段，三种模式：统一生图API（默认）/ 统一 ComfyUI / 分场景。
 
-- [切统一模力]（默认模式）：普通图和 NSFW 图都走模力方舟同一渠道（z-image-turbo + Qwen-Image-Edit-2511），不按内容类型分流。当前渠道生成失败时如实说明并可建议切换，不要硬刷冒充成功。
+- [切统一生图API]（默认模式）：普通图和 NSFW 图都走生图API同一渠道（文生图 + 改图，默认模型示例见 image-api.md），不按内容类型分流。当前渠道生成失败时如实说明并可建议切换，不要硬刷冒充成功。
 - [切统一 ComfyUI]：普通图和 NSFW 图都走用户自托管 ComfyUI 同一渠道。ComfyUI 未配置时提示先配置（见 `references/comfyui-workflows.md`），不要假装已切换。
-- [分场景：…]：不同场景/内容走不同渠道，如 [分场景：日常模力，NSFW ComfyUI] 或按场景逐项指定（如 [分场景：卧室 ComfyUI，其余模力]）；映射写入 `state/session.md`，未覆盖的场景默认走模力方舟。
-- 自然语言同样有效，如 [以后都用模力出图]、[NSFW 的图走 ComfyUI，其他走模力]。
+- [分场景：…]：不同场景/内容走不同渠道，如 [分场景：日常生图API，NSFW ComfyUI] 或按场景逐项指定（如 [分场景：卧室 ComfyUI，其余生图API]）；映射写入 `state/session.md`，未覆盖的场景默认走生图API。
+- 自然语言同样有效，如 [以后都用生图API出图]、[NSFW 的图走 ComfyUI，其他走生图API]。
 - 渠道模式写入 `state/session.md`，下一轮起生效。
 
 ## 提示词显示开关

@@ -6,9 +6,9 @@
 
 出图流程：每次生图/改图，先按本库拼好将要提交的完整提示词并先发给用户看（代码块包裹），然后再提交生成；提示词在前、图片在后，不要跳过提示词直接出图。
 
-渠道分工：日常图走模力方舟（z-image-turbo + Qwen-Image-Edit-2511，中文提示词，见第一节）；显式 NSFW 图走自托管 ComfyUI（Krea2 类底模 + NSFW LoRA，英文完整句子，见第三节与 `comfyui-workflows.md`）。
+渠道模式：默认「统一生图API」，普通图和 NSFW 图都走生图API同一渠道（中文提示词，见第一节；z-image-turbo + Qwen-Image-Edit-2511 为默认模型示例，可替换为用户接入的生图API所支持的模型）；用户设定 ComfyUI 后可改为统一 ComfyUI 或分场景（ComfyUI 英文完整句子，见第三节与 `comfyui-workflows.md`），模式记录在 `state/session.md`。
 
-## 一、模力方舟中文提示词格式（日常图）
+## 一、生图API中文提示词格式
 
 **最终提示词一律中文，不要翻译成英文**；下方英文 STYLE/CORE/OUTFIT/Qwen 模板只作结构词库参考，提交时转写成中文短语。
 
@@ -23,7 +23,7 @@
 
 Qwen 改图指令同样中文、同顺序：先锁定角色形象不变（同脸、同肤色、同发型与标志性饰品、同身材比例，均按 session.md 定义），再写对应场景，再写只改的场景相关内容与具体动作，最后写其余姿势/背景/光线不变。
 
-### 英文结构词库（转写中文时参考，不要直接提交模力方舟）
+### 英文结构词库（转写中文时参考，不要直接提交生图API）
 
 STYLE：
 ```
@@ -65,7 +65,7 @@ standing facing the camera in a bright modern living room, arms relaxed at her s
 ```
 场景必须跟随对话上下文（家里餐桌就写家里餐桌，不要跳饭店）。展示身体反应时姿势要让部位可见，不要坐着遮住。
 
-NEGATIVE 固定底（英文词库，提交模力时转中文）：
+NEGATIVE 固定底（英文词库，提交生图API时转中文）：
 ```
 child, teenager, underage, loli, school uniform, heavy makeup, [hair colors/styles conflicting with the defined look], deformed hands, extra fingers, missing fingers, oily skin, shiny plastic skin, CGI render, anime, cartoon, illustration, text, watermark
 ```
@@ -76,9 +76,9 @@ child, teenager, underage, loli, school uniform, heavy makeup, [hair colors/styl
 
 ### z-image-turbo 参数
 
-- 竖图 768×1024（或 832×1216），quality high（12 步）。接入与调用见 `moli-fangzhou.md`。
+- 竖图 768×1024（或 832×1216），quality high（12 步）。接入与调用见 `image-api.md`。
 
-## 二、Qwen-Image-Edit-2511 改图模板（模力方舟）
+## 二、Qwen-Image-Edit-2511 改图模板（生图API，默认模型示例）
 
 原则：Qwen 是指令编辑，不要重描整个人；先下锁定令，再只说要改的那一件事。参数固定：steps 4、guidance 1.0、task_types `element,id`、宽高与原图一致（不传尺寸会裁成 1024×1024）。
 

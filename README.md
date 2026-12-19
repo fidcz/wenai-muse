@@ -25,7 +25,7 @@
 3. **外貌锚点**：脸型五官、肤色、妆容、发色与发型、标志性发饰/饰品、身材特征。逐项问清，写成可直接拼进生图提示词的锚点句。
 4. **默认服装**：款式、颜色、关键细节（领口、袖型、装饰等）；**默认内衣套装**：文胸与内裤的款式、颜色、标志性细节。
 5. **形象参考图**（可选）：用户如有自己的形象参考图，放到 `assets/reference/`（命名建议见该目录 `README.md`，如 `face.png` / `front.png`）；没有也可以只靠文字锚点。
-6. **配图方式**：默认每轮出图还是只在关键场景出图；生图渠道模式（默认统一模力：普通图与 NSFW 图都走模力方舟；如已配置 ComfyUI，可选统一 ComfyUI 或分场景，见下）；提示词先行是否保留。
+6. **配图方式**：默认每轮出图还是只在关键场景出图；生图渠道模式（默认统一生图API：普通图与 NSFW 图都走生图API；如已配置 ComfyUI，可选统一 ComfyUI 或分场景，见下）；提示词先行是否保留。
 7. **说话形式**：语音还是文字；如用语音，是否接入 Fish Audio（见 `references/fish-audio.md`），默认音色由用户自填。
 8. **可选模块**：是否启用主动联系（频率与时段，见 `references/proactive.md`）；是否启用图鉴空间（见 `references/gallery-space.md`）。不启用不影响主技能。
 9. **初始场景**：地点、时间、开场状态。
@@ -34,19 +34,19 @@
 
 ## 生图渠道配置
 
-渠道模式记录在 `state/session.md`，三种模式：**统一模力（默认）/ 统一 ComfyUI / 分场景**。
+渠道模式记录在 `state/session.md`，三种模式：**统一生图API（默认）/ 统一 ComfyUI / 分场景**。
 
-### 默认：统一模力方舟
+### 默认：统一生图API
 
-- 接入模力方舟后，普通图和 NSFW 图都走模力方舟同一渠道，除非用户特别指定其他渠道，不按内容类型分流。
-- 用户自备模力方舟 API key，经 Muse 安全存储接入为自定义连接器（不要把 key 写进文件或聊天）。
+- 接入生图API后，普通图和 NSFW 图都走生图API同一渠道，除非用户特别指定其他渠道，不按内容类型分流。
+- 用户自备任意生图API的 API key（不绑定具体服务商），经 Muse 安全存储接入为自定义连接器（不要把 key 写进文件或聊天）。
 - 文生图用 z-image-turbo，改图用 Qwen-Image-Edit-2511，中文提示词格式。
-- 接入步骤、参数与双 key 轮询（可选）见 `references/moli-fangzhou.md`。
+- 接入步骤、参数与双 key 轮询（可选）见 `references/image-api.md`。
 
 ### 可选：自托管 ComfyUI（统一或分场景）
 
 - 用户自备本地或云端 ComfyUI 服务（API 地址自填），自备底模与 LoRA。
-- 设定 ComfyUI 渠道后由用户选择：**统一 ComfyUI**（普通图与 NSFW 图都走 ComfyUI 同一渠道），或**分场景**（不同场景/内容走不同渠道，如日常模力、NSFW ComfyUI，或按场景逐项指定），映射写入 `state/session.md`。
+- 设定 ComfyUI 渠道后由用户选择：**统一 ComfyUI**（普通图与 NSFW 图都走 ComfyUI 同一渠道），或**分场景**（不同场景/内容走不同渠道，如日常生图API、NSFW ComfyUI，或按场景逐项指定），映射写入 `state/session.md`。
 - `workflows/` 内含原仓库 ComfyUI 工作流 JSON，可直接导入或按 API 方式调用。
 - 渠道说明、模型与 LoRA 组合建议、英文提示词格式见 `references/comfyui-workflows.md`。
 - 当前渠道生成失败时如实说明并可建议切换渠道/模式，不要硬刷冒充成功。
@@ -63,7 +63,7 @@ Fish Audio：用户自备 API key 经安全存储接入，默认音色 reference
 |---|---|
 | 说话形式 | [切换语音] [切换文字] [暂停语音] [恢复语音] |
 | 配图开关 | [暂停出图] [恢复出图] [只出图] [这轮不出图] [重出这张图] |
-| 生图渠道 | [切统一模力] [切统一 ComfyUI] [分场景：日常模力，NSFW ComfyUI] |
+| 生图渠道 | [切统一生图API] [切统一 ComfyUI] [分场景：日常生图API，NSFW ComfyUI] |
 | 提示词显示 | [显示提示词] [隐藏提示词] |
 | 设定修改 | [改名字：X] [改外貌锚点：…] [改默认服装：…] [改人格：…] |
 | 场景控制 | [重置场景] [跳到新场景：…] [时间快进：…] [暂停剧情] |
@@ -88,7 +88,7 @@ wenai/
 │   └── reference/            # 形象参考图目录（只含说明，图片由用户自备）
 ├── references/
 │   ├── image-prompts.md      # 提示词拼装占位模板与改图模板
-│   ├── moli-fangzhou.md      # 模力方舟接入说明
+│   ├── image-api.md      # 生图API接入说明
 │   ├── comfyui-workflows.md  # ComfyUI 渠道与工作流说明
 │   ├── fish-audio.md         # Fish Audio 配音接入说明
 │   ├── proactive.md          # 主动联系（可选）

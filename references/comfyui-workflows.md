@@ -1,12 +1,12 @@
 # ComfyUI 渠道说明（可选渠道）
 
-ComfyUI 是可选生图渠道，默认不启用：默认渠道模式为「统一模力」，普通图和 NSFW 图都走模力方舟（见 `moli-fangzhou.md`）。用户设定 ComfyUI 渠道后，由用户选择模式并记录在 `state/session.md`：「统一 ComfyUI」（普通图与 NSFW 图都走 ComfyUI 同一渠道）或「分场景」（不同场景/内容走不同渠道，如日常模力、NSFW ComfyUI，或按场景逐项指定）。
+ComfyUI 是可选生图渠道，默认不启用：默认渠道模式为「统一生图API」，普通图和 NSFW 图都走生图API（见 `image-api.md`）。用户设定 ComfyUI 渠道后，由用户选择模式并记录在 `state/session.md`：「统一 ComfyUI」（普通图与 NSFW 图都走 ComfyUI 同一渠道）或「分场景」（不同场景/内容走不同渠道，如日常生图API、NSFW ComfyUI，或按场景逐项指定）。
 
 ## 接入方式
 
 - 用户自备本地或云端 ComfyUI 服务，API 地址自填（记录在 `state/session.md`，如 `http://127.0.0.1:8188` 或自托管域名）。不要把服务地址、账号或密钥写进技能文档。
 - 调用方式：ComfyUI 官方 API（`POST /prompt` 提交工作流 JSON，轮询 `/history/{prompt_id}` 取图），或用户已配置的 ComfyUI 连接器/插件。提交前先确认服务可达、模型已加载。
-- ComfyUI 未配置或不可达时，如实说明无法按当前模式生成并交付文字部分，可建议切回统一模力或调整分场景映射，不要硬刷冒充成功。
+- ComfyUI 未配置或不可达时，如实说明无法按当前模式生成并交付文字部分，可建议切回统一生图API或调整分场景映射，不要硬刷冒充成功。
 
 ## 模型与 LoRA（用户自备）
 
