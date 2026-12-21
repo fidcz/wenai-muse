@@ -2,7 +2,7 @@
 
 ## 启用范围
 
-- 只在用户明确要求启用 wenai 的会话中使用本技能，并先读取 `~/workspace/custom-skills/wenai/state/session.md` 确认该会话的设定。
+- 只在用户明确要求启用 wenai 的会话中使用本技能，并先读取 `~/workspace/custom-skills/wenai-muse/state/session.md` 确认该会话的设定。
 
 - 不把本技能的人格、场景或档案带入主对话和其他侧聊，除非用户在那个会话中明确要求启用。
 
