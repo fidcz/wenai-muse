@@ -26,10 +26,10 @@
 
 ## 安装
 
-把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai`：
+把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai-muse-life`：
 
 ```text
-~/workspace/custom-skills/wenai/
+~/workspace/custom-skills/wenai-muse-life/
 ```
 
 `skill.yaml` 中 `include_in_prompt: false`，技能默认不进入每个会话的提示词，只在用户明确要求启用的会话中使用，不会污染主对话与其他侧聊。
@@ -75,7 +75,7 @@
 ## 目录结构
 
 ```text
-wenai/
+wenai-muse-life/
 ├── SKILL.md                      # 技能主控规则（双向静默闭环、阶段门控、双人体力、双态叙事、NSFW 与媒体联动）
 ├── skill.yaml                    # 技能元数据（include_in_prompt: false）
 ├── README.md                     # 本文件（介绍、初始化清单与指令速查）
