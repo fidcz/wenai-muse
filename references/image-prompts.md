@@ -44,7 +44,7 @@ Photorealistic real photo of an adult woman, natural daylight, matte skin with f
 
 CORE（固定身份，每张必带，占位符用用户定义填充）：
 ```
-the same 25-year-old adult woman, [face and skin anchors], [makeup anchors], [hair color, hairstyle and signature hair ornaments], [signature accessories], [figure anchors: build, bust, waist, hips]
+the same 20-year-old adult woman, [face and skin anchors], [makeup anchors], [hair color, hairstyle and signature hair ornaments], [signature accessories], [figure anchors: build, bust, waist, hips]
 ```
 
 OUTFIT-A 默认服装（用户定义款式）：
@@ -139,7 +139,7 @@ child, teenager, underage, loli, school uniform, heavy makeup, [hair colors/styl
 
 ComfyUI 的 Krea2 类底模吃英文完整句子（自然语言段落），不要用中文逗号短语堆叠。结构：
 
-- 开头写画风与人数：`Photorealistic candid photo of exactly two adults: one 25-year-old adult woman and one adult man.` 多人场景写清 exactly two adults、single penis，防多余器官/人物碎片。
+- 开头写画风与人数：`Photorealistic candid photo of exactly two adults: one 20-year-old adult woman and one adult man.` 多人场景写清 exactly two adults、single penis，防多余器官/人物碎片。
 - 形象段完整写：[用户定义的形象锚点英文版]（可用上方 CORE 结构填充）。
 - 衣着状态段按当前场景写（OUTFIT-A/B/C/D 结构填充用户定义款式），胸已露不提文胸、内裤已脱不写内裤。
 - 动作段写清姿势、身体朝向、插入/接触的具体状态（如 genitals joined、penis inserted inside her vagina），表情随情绪。
