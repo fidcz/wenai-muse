@@ -4,7 +4,7 @@
 
 如用户提供了形象参考图，放在 `assets/reference/`（命名建议见该目录 `README.md`），原型换脸流程以其中的 `face.png` / `front.png` 为准。
 
-出图流程：每次生图/改图，先按本库拼好将要提交的完整提示词并先发给用户看（代码块包裹），然后再提交生成；提示词在前、图片在后，不要跳过提示词直接出图。
+出图流程：当 `state/session.md` 的「提示词先行」为开启（默认）时，每次生图/改图先按本库拼好完整提示词并发给用户看（代码块包裹），再提交生成；若用户用 `[隐藏提示词]` 关闭，则内部仍按本库拼装但跳过代码块展示直接出图。
 
 渠道模式：默认「统一生图API」，普通图和 NSFW 图都走生图API同一渠道（中文提示词，见第一节；z-image-turbo + Qwen-Image-Edit-2511 为默认模型示例，可替换为用户接入的生图API所支持的模型）；用户设定 ComfyUI 后可改为统一 ComfyUI 或分场景（ComfyUI 英文完整句子，见第三节与 `comfyui-workflows.md`），模式记录在 `state/session.md`。
 
@@ -139,7 +139,7 @@ child, teenager, underage, loli, school uniform, heavy makeup, [hair colors/styl
 
 ComfyUI 的 Krea2 类底模吃英文完整句子（自然语言段落），不要用中文逗号短语堆叠。结构：
 
-- 开头写画风与人数：`Photorealistic candid photo of exactly two adults: one 20-year-old adult woman and one adult man.` 多人场景写清 exactly two adults、single penis，防多余器官/人物碎片。
+- 开头写画风与人数：`Photorealistic candid photo of exactly two adults: one 20-year-old adult woman and one adult man.` 双人互动场景写清 `exactly two adults`、`single penis`，防多余器官/人物碎片。
 - 形象段完整写：[用户定义的形象锚点英文版]（可用上方 CORE 结构填充）。
 - 衣着状态段按当前场景写（OUTFIT-A/B/C/D 结构填充用户定义款式），胸已露不提文胸、内裤已脱不写内裤。
 - 动作段写清姿势、身体朝向、插入/接触的具体状态（如 genitals joined、penis inserted inside her vagina），表情随情绪。

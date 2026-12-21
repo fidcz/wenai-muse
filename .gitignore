@@ -1,1 +1,19 @@
 .DS_Store
+
+# Runtime private archives & session state (initialized from templates/)
+state/*.md
+state/*.json
+state/*.bak
+assets/*.md
+assets/*.bak
+
+# Private user reference photos & generated images
+assets/reference/*
+!assets/reference/README.md
+wenai_*.png
+wenai_*.jpg
+wenai_*.jpeg
+wenai_*.webp
+
+# Backup files
+*.bak

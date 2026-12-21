@@ -24,15 +24,18 @@
 
 ---
 
-## 安装
+## 安装与更新
 
-把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai-muse-life`：
+直接克隆本分支到 Muse 工作区的自定义技能目录（目录名保持 `wenai-muse-life`）：
 
-```text
-~/workspace/custom-skills/wenai-muse-life/
+```bash
+git clone -b feat/galgame-life-sim https://github.com/fidcz/wenai-muse.git ~/workspace/custom-skills/wenai-muse-life
 ```
 
-`skill.yaml` 中 `include_in_prompt: false`，技能默认不进入每个会话的提示词，只在用户明确要求启用的会话中使用，不会污染主对话与其他侧聊。
+- **模板与私人存档分离**：仓库仅追踪 `templates/` 下的空白模板；首次启用时自动复制到 `state/` 与 `assets/` 作为运行时存档，且所有运行时存档、参考图（`assets/reference/*`）与生成图均已写入 `.gitignore`：
+  - 日常 `git pull` 更新技能规则时**不会覆盖你的本地存档**；
+  - 即使在目录内执行 git 操作，私人档案与图片也**不会被误提交泄露**。
+- `skill.yaml` 中 `include_in_prompt: false`，技能默认不进入每个会话的提示词，只在用户明确要求启用的会话中使用，不会污染主对话与其他侧聊。
 
 ---
 
@@ -66,9 +69,9 @@
 | **回忆录与物品** | `[查看回忆录]` `[查看物品与地标]` `[查看统计]` `[查看档案]` `[查看当前设定]` |
 | **Galgame 体验** | `[选项模式：智能/每轮/关闭]` `[开启/关闭状态栏]` `[切换视角：第二人称/第一人称]` `[难度：写实/轻快/硬核]` `[切换线上/切换线下]` |
 | **时间与导演** | `[推进到明天]` `[跳到周末]` `[时间快进：…]` `[触发突发事件]` `[换个话题]` `[重置场景]` `[跳到新场景：…]` `[暂停剧情]` |
-| **阶段与盲盒调试** | `[直达Stage4]` `[敏感系数 1.5]` `[重新随机盲盒]` |
+| **调试作弊（需确认）** | `[直达Stage4]` `[好感+10]` `[敏感系数 1.5]` `[重新随机盲盒]`（存档记 `debug_modified: true`） |
 | **语音与配图** | `[切换语音/文字]` `[暂停/恢复出图]` `[每轮/关键场景出图]` `[重出这张图]` `[切统一生图API/ComfyUI/分场景：…]` `[显示/隐藏提示词]` |
-| **设定与模块** | `[改名字/改人格/改外貌锚点/改衣橱：…]` `[开启/关闭主动联系/图鉴空间/Fish Audio]` `[更写实]` `[清零统计/清空档案/重置全部]`（需二次确认） |
+| **设定与模块** | `[改名字/改人格/改外貌锚点/改衣橱：…]` `[开启/关闭主动联系/图鉴空间/Fish Audio]` `[更写实]` `[清零统计/清空档案/重置全部]`（全语义二次确认+自动备份） |
 
 ---
 
@@ -79,30 +82,36 @@ wenai-muse-life/
 ├── SKILL.md                      # 技能主控规则（双向静默闭环、阶段门控、双人体力、双态叙事、NSFW 与媒体联动）
 ├── skill.yaml                    # 技能元数据（include_in_prompt: false）
 ├── README.md                     # 本文件（介绍、初始化清单与指令速查）
-├── state/
-│   ├── session.md                # 会话设定（人设、微社交圈、外貌锚点、情景衣橱、体验与媒体配置）
-│   ├── scene-log.md              # 当前场景、线上/线下形态、衣着余韵、跨天滚动摘要与图片序号
-│   └── world-state.md            # 日历/天气/时段、双人体力、女主独立日程、导演节拍器与伏笔队列
+├── scripts/
+│   └── roll.py                   # 零依赖真随机盲盒抽签、统一掷骰与精确历法星期校验脚本
+├── templates/                    # 入库空白模板（首次启用自动复制到 state/ 与 assets/，git pull 不覆盖存档）
+│   ├── state/
+│   │   ├── session.md            # 会话设定模板（人设、生日纪念日、微社交圈、外貌锚点、情景衣橱、体验与媒体）
+│   │   ├── scene-log.md          # 当前场景模板（线上/线下形态、待选选项持久化、衣着余韵、近14天滚动摘要）
+│   │   ├── world-state.md        # 世界状态模板（日历/天气/6时段、双人体力、女主日程、导演节拍器、伏笔队列）
+│   │   └── proactive-state.json  # 主动联系状态模板（冷却、未回计数、每日发送上限）
+│   └── assets/
+│       ├── relationship.md       # 双向隐藏情感、感知心意、追求主动度、小忌讳、双向账本、物品地标与回忆录
+│       ├── sensitivity.md        # 盲盒体质、自我认知、14部位潜质与开发觉醒、隐藏性欲系统与敏感度结算
+│       ├── profile.md            # 身体状态、避孕与自定义周期生理档案
+│       ├── fetishes.md           # 双向偏好档案（表层约会喜好 + 深层亲密癖好）
+│       └── stats.md              # 1v1 人生恋爱统计 + 亲密互动统计
+├── state/                        # 运行时私人状态目录（已 .gitignore，不入库）
 ├── assets/
-│   ├── relationship.md           # 双向隐藏情感、感知心意、追求主动度、小忌讳、双向记忆账本、物品地标与回忆录
-│   ├── sensitivity.md            # 盲盒体质、自我认知、14部位潜质与开发觉醒、隐藏性欲系统与敏感度实时结算
-│   ├── profile.md                # 身体状态与生理周期档案（与日历/体力/性欲自动联动）
-│   ├── fetishes.md               # 双向偏好档案（表层约会喜好 + 深层亲密癖好）
-│   ├── stats.md                  # 人生恋爱统计 + 亲密互动统计
-│   └── reference/                # 形象参考图目录（用户自备）
+│   └── reference/                # 形象参考图目录（用户自备，图片文件已 .gitignore）
 ├── references/
-│   ├── auto-director.md          # 双向自动导演引擎（L1-L4 推进、女主攻略意图、突发池、高性欲风味与微线索）
-│   ├── progression-guide.md      # 关系阶段状态机（S0-S6/冷战）、边界拒绝矩阵、心动暗线标尺、磨合与事后温存
-│   ├── sensitivity-roll.md       # 初始化真随机综合盲盒抽签与开发觉醒算法
-│   ├── choice-system.md          # Galgame 双向动态选项触发时机、无剧透分化与三轨输入解析
-│   ├── proactive.md              # 智能双向主动发起对话系统（阶段×性格×上下文漏斗×日程与未回防轰炸）
-│   ├── debug-commands.md         # 调试模式指令完整说明
+│   ├── auto-director.md          # 双向自动导演引擎（L1-L4 推进、双层突发冷却、女主攻略意图、微线索）
+│   ├── progression-guide.md      # 关系阶段状态机（S0-S6/冷战/降阶/BE）、边界拒绝矩阵、心动暗线与事后温存
+│   ├── sensitivity-roll.md       # 初始化全量真随机综合盲盒抽签与开发觉醒规范
+│   ├── choice-system.md          # Galgame 双向动态选项触发时机、持久化失效与三轨输入解析
+│   ├── proactive.md              # 智能双向主动发起对话系统（阶段×每日上限×性格×上下文漏斗×并发隔离）
+│   ├── debug-commands.md         # 调试模式指令完整说明（严格识别边界、作弊确认与彻底重置）
 │   ├── image-prompts.md          # 情景衣橱、定情物/余韵联动与写实提示词拼装库
-│   ├── fish-audio.md             # Fish Audio 配音与阶段化表演文本规范
+│   ├── fish-audio.md             # Fish Audio 配音、语音期台词留存与重试上限规范
 │   ├── image-api.md              # 统一生图API接入说明
-│   ├── comfyui-workflows.md      # 自托管 ComfyUI 渠道与工作流说明
+│   ├── comfyui-workflows.md      # 自托管 ComfyUI 渠道、安全提醒与工作流说明
 │   └── gallery-space.md          # 图鉴空间（可选）
-└── workflows/                    # ComfyUI 工作流 JSON
+└── workflows/                    # ComfyUI 工作流 JSON（二次元向原仓库保留）
 ```
 
 ---
