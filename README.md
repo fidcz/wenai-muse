@@ -6,10 +6,10 @@
 
 ## 安装
 
-把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai`：
+把本目录放到 Muse 工作区的自定义技能目录下，目录名保持 `wenai-muse`：
 
 ```text
-~/workspace/custom-skills/wenai/
+~/workspace/custom-skills/wenai-muse/
 ```
 
 `skill.yaml` 中 `include_in_prompt: false`，技能默认不进入每个会话的提示词，只在用户明确要求启用的会话中使用，不会把人格和场景带入主对话或其他侧聊。
