@@ -20,6 +20,22 @@
 - **线上聊天随手拍**：处于「线上手机聊天态」且女主发随手拍/生活照时，提示词写明手持手机自拍视角或第一人称随手拍生活质感（略带自然生活抓拍感、真实环境光，不要影楼摆拍感）。
 - **过夜次日余韵延续**：若 `state/scene-log.md` 记录了过夜次日细节（如穿你的宽大白衬衫、微乱蓬松长发、锁骨或肩颈淡红吻痕），在次日清晨生图提示词第③段如实写入，保持画面连续性。
 
+## 零之二、防人脸崩坏：提示词骨架逐段照抄（通用）
+
+实测教训：同一渠道同一配方，提示词写全骨架时人脸正常，写短（漏构图段、漏脸锚点段）时立刻出现大头近拍、眼睛过大、腮红过重、五官挤歪。上下文压缩后最容易把提示词写短，因此每张图必须逐段照抄下列骨架，只替换场景、动作与服装占位符，不许删减任何一段：
+
+1. **开头**：`An unretouched candid documentary real photograph shot on a 35mm camera of exactly one/two real adult(s)` + 年龄 + 场景一句话（英文渠道）或等价中文短语（中文渠道，见第一节）。
+2. **手数写死**：`exactly two/four hands in total in the whole image, no extra hands and no extra fingers`，逐只写每只手归属与动作；双人场景写清总人数与每只手归属。
+3. **构图段（防崩关键，不许删）**：`photographed from a moderate distance at eye level, waist-up framing, her face occupying less than one third of the frame, normal adult head-to-body proportions, no wide-angle distortion`。禁止 `close-up`、`face large in frame`、广角近拍。
+4. **脸锚点逐项写全**：脸型、脸颊、下巴、眼睛（写 `round dark-brown eyes of normal human size`，禁止 oversized eyes 类描述）、刘海/发型、鼻子、嘴唇、妆容、腮红（只写 `faint natural pink blush only`）。
+5. **肤色段**：按 `state/session.md` 定义的肤色锚点逐项写，含皮肤纹理毛孔与哑光肤质。
+6. **标志物逐件写死**：发型、发饰、颈饰、眼镜等标志物逐件写清数量与位置；场景中摘掉的明说没有。
+7. **服装逐件写清**：款式、颜色、材质逐件写；穿衣遮胸写 `opaque fabric, chest fully covered, no nipples visible through clothing`。
+8. **光影段**：`soft natural light, true-to-life color, sharp focus, subtle film grain`（或场景对应的具体光源）。
+9. **结尾固定负面串**：`Absolutely not anime, not cartoon, not CGI, not a 3D render, not an illustration, not a doll, not plastic skin, no oversized eyes, no beauty filter, no airbrushing, no duplicates, no collage`。
+
+表情与动作防崩：只做小动作（歪头、轻笑、眨眼、轻捏发梢、比耶贴脸），禁止双手挤脸、嘟嘴凑近镜头、伸懒腰踢腿等大动作或挤压五官的表情。交付前必须目检脸型五官、腮红浓度、头身比、手数与标志物，崩了先调整重出再交付。
+
 ## 一、生图API中文提示词格式
 
 **最终提示词一律中文，不要翻译成英文**；下方英文 STYLE/CORE/OUTFIT/Qwen 模板只作结构词库参考，提交时转写成中文短语。
